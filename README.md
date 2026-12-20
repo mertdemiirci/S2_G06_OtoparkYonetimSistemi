@@ -8,7 +8,7 @@ Otoparka araç giriş-çıkış işlemlerini kaydeden, boş park yerlerini takip
 
 | Üye | Ad Soyad | GitHub kullanıcı adı |
 |---|---|---|
-| Üye 1 | | |
+| Üye 1 | Mert Demirci | mertdemiirci|
 | Üye 2 | | |
 | Üye 3 | | |
 
