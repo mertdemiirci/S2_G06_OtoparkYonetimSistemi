@@ -2,6 +2,8 @@
 import customtkinter as ctk
 from arayuz.araclar_ekrani import AraclarEkrani
 from arayuz.park_yerleri_ekrani import ParkYerleriEkrani
+from arayuz.giris_cikis_ekrani import GirisCikisEkrani
+from arayuz.gecmis_ekrani import GecmisEkrani
 
 
 class AnaPencere(ctk.CTk):
@@ -41,10 +43,14 @@ class AnaPencere(ctk.CTk):
         self.sekmeleri_hazirla()
 
     def sekmeleri_hazirla(self):
-
-        self.bos_ekran_olustur(
+        self.giris_cikis_ekrani = GirisCikisEkrani(
             self.sekmeler.tab("Giriş-Çıkış"),
-            "Araç Giriş ve Çıkış İşlemleri"
+            self.veritabani
+        )
+
+        self.giris_cikis_ekrani.pack(
+            fill="both",
+            expand=True
         )
 
         self.park_yerleri_ekrani = ParkYerleriEkrani(
@@ -68,9 +74,15 @@ class AnaPencere(ctk.CTk):
             expand=True
         )
 
-        self.bos_ekran_olustur(
+        self.gecmis_ekrani = GecmisEkrani(
             self.sekmeler.tab("Geçmiş"),
-            "Geçmiş Kayıtlar ve Tarifeler"
+            self.veritabani
+        )
+
+        self.gecmis_ekrani.pack(
+            fill="both",
+            expand=True
+
         )
 
     def bos_ekran_olustur(self, sekme, baslik):
