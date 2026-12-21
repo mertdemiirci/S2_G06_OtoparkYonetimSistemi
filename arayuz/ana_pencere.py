@@ -1,6 +1,7 @@
 
 import customtkinter as ctk
 from arayuz.araclar_ekrani import AraclarEkrani
+from arayuz.park_yerleri_ekrani import ParkYerleriEkrani
 
 
 class AnaPencere(ctk.CTk):
@@ -46,9 +47,15 @@ class AnaPencere(ctk.CTk):
             "Araç Giriş ve Çıkış İşlemleri"
         )
 
-        self.bos_ekran_olustur(
+        self.park_yerleri_ekrani = ParkYerleriEkrani(
             self.sekmeler.tab("Park Yerleri"),
-            "Park Yeri Durumları"
+            self.veritabani
+        )
+
+        self.park_yerleri_ekrani.pack(
+            fill="both",
+            expand=True
+
         )
 
         # Araçlar ekranını veritabanına bağla
