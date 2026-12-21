@@ -6,7 +6,7 @@ from tkinter import ttk, messagebox
 class GecmisEkrani(ctk.CTkFrame):
 
     def __init__(self, parent, veritabani):
-        super().__init__(parent)
+        super().__init__(parent, fg_color="#0B1220")
 
         self.veritabani = veritabani
 
@@ -16,46 +16,90 @@ class GecmisEkrani(ctk.CTkFrame):
 
     def ekrani_olustur(self):
 
-        baslik = ctk.CTkLabel(
+        ctk.CTkLabel(
             self,
             text="GEÇMİŞ KAYITLAR VE TARİFELER",
-            font=("Arial", 24, "bold")
-        )
-        baslik.pack(pady=15)
+            font=("Arial", 25, "bold"),
+            text_color="#F8FAFC"
+        ).pack(pady=(15, 5))
 
-        # Geçmiş kayıtlar
         ctk.CTkLabel(
             self,
             text="OTOPARK GEÇMİŞİ",
-            font=("Arial", 18, "bold")
-        ).pack(pady=10)
+            font=("Arial", 17, "bold"),
+            text_color="#60A5FA"
+        ).pack(pady=5)
 
-        tablo_frame = ctk.CTkFrame(self)
-        tablo_frame.pack(fill="both", expand=True, padx=20, pady=10)
+        tablo_frame = ctk.CTkFrame(
+            self,
+            fg_color="#151F30",
+            corner_radius=12
+        )
+        tablo_frame.pack(
+            fill="both",
+            expand=True,
+            padx=25,
+            pady=8
+        )
 
-        sutunlar = (
-            "plaka",
-            "giris",
-            "cikis",
-            "ucret"
+        sutunlar = ("plaka", "giris", "cikis", "ucret")
+
+        stil = ttk.Style()
+        stil.theme_use("clam")
+
+        stil.configure(
+            "Treeview",
+            background="#111B2C",
+            foreground="#F8FAFC",
+            fieldbackground="#111B2C",
+            rowheight=32,
+            font=("Arial", 10),
+            borderwidth=0
+        )
+
+        stil.configure(
+            "Treeview.Heading",
+            background="#1E293B",
+            foreground="#60A5FA",
+            font=("Arial", 10, "bold"),
+            relief="flat"
+        )
+
+        stil.map(
+            "Treeview",
+            background=[("selected", "#2563EB")],
+            foreground=[("selected", "#FFFFFF")]
         )
 
         self.gecmis_tablo = ttk.Treeview(
             tablo_frame,
             columns=sutunlar,
             show="headings",
-            height=6
+            height=5
         )
 
-        self.gecmis_tablo.heading("plaka", text="Plaka")
-        self.gecmis_tablo.heading("giris", text="Giriş Zamanı")
-        self.gecmis_tablo.heading("cikis", text="Çıkış Zamanı")
-        self.gecmis_tablo.heading("ucret", text="Ücret")
+        basliklar = {
+            "plaka": "PLAKA",
+            "giris": "GİRİŞ ZAMANI",
+            "cikis": "ÇIKIŞ ZAMANI",
+            "ucret": "ÜCRET"
+        }
 
-        self.gecmis_tablo.column("plaka", width=120)
-        self.gecmis_tablo.column("giris", width=200)
-        self.gecmis_tablo.column("cikis", width=200)
-        self.gecmis_tablo.column("ucret", width=100)
+        for sutun, yazi in basliklar.items():
+            self.gecmis_tablo.heading(sutun, text=yazi)
+
+        self.gecmis_tablo.column(
+            "plaka", width=130, anchor="center"
+        )
+        self.gecmis_tablo.column(
+            "giris", width=220, anchor="center"
+        )
+        self.gecmis_tablo.column(
+            "cikis", width=220, anchor="center"
+        )
+        self.gecmis_tablo.column(
+            "ucret", width=120, anchor="center"
+        )
 
         self.gecmis_tablo.pack(
             fill="both",
@@ -66,61 +110,101 @@ class GecmisEkrani(ctk.CTkFrame):
 
         ctk.CTkButton(
             self,
-            text="Geçmişi Yenile",
+            text="GEÇMİŞİ YENİLE",
+            width=180,
+            height=35,
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
             command=self.gecmis_yukle
         ).pack(pady=5)
 
-        # Tarifeler
         ctk.CTkLabel(
             self,
             text="ARAÇ TARİFELERİ",
-            font=("Arial", 18, "bold")
-        ).pack(pady=10)
+            font=("Arial", 17, "bold"),
+            text_color="#60A5FA"
+        ).pack(pady=(10, 5))
 
-        tarife_frame = ctk.CTkFrame(self)
-        tarife_frame.pack(fill="x", padx=20, pady=10)
+        tarife_frame = ctk.CTkFrame(
+            self,
+            fg_color="#151F30",
+            corner_radius=12
+        )
+        tarife_frame.pack(
+            fill="x",
+            padx=25,
+            pady=(5, 15)
+        )
+
+        etiket_ayari = {
+            "font": ("Arial", 12, "bold"),
+            "text_color": "#CBD5E1"
+        }
 
         ctk.CTkLabel(
             tarife_frame,
-            text="Araç Türü"
-        ).grid(row=0, column=0, padx=10, pady=10)
+            text="Araç Türü",
+            **etiket_ayari
+        ).grid(row=0, column=0, padx=15, pady=15)
 
         self.tur_secim = ctk.CTkOptionMenu(
             tarife_frame,
             values=["otomobil", "motosiklet", "kamyonet"],
-            command=self.tarife_sec
+            command=self.tarife_sec,
+            fg_color="#2563EB",
+            button_color="#1D4ED8",
+            button_hover_color="#1E40AF"
         )
-        self.tur_secim.grid(row=0, column=1, padx=10, pady=10)
+        self.tur_secim.grid(
+            row=0, column=1, padx=10, pady=15
+        )
 
         ctk.CTkLabel(
             tarife_frame,
-            text="İlk Saat Ücreti"
-        ).grid(row=1, column=0, padx=10, pady=10)
+            text="İlk Saat Ücreti",
+            **etiket_ayari
+        ).grid(row=1, column=0, padx=15, pady=12)
 
         self.ilk_saat_giris = ctk.CTkEntry(
             tarife_frame,
-            placeholder_text="İlk saat ücreti"
+            width=150,
+            placeholder_text="Ücret (TL)",
+            fg_color="#0B1220",
+            border_color="#334155",
+            text_color="#F8FAFC"
         )
-        self.ilk_saat_giris.grid(row=1, column=1, padx=10, pady=10)
+        self.ilk_saat_giris.grid(
+            row=1, column=1, padx=10, pady=12
+        )
 
         ctk.CTkLabel(
             tarife_frame,
-            text="Saatlik Ücret"
-        ).grid(row=1, column=2, padx=10, pady=10)
+            text="Saatlik Ücret",
+            **etiket_ayari
+        ).grid(row=1, column=2, padx=15, pady=12)
 
         self.saatlik_giris = ctk.CTkEntry(
             tarife_frame,
-            placeholder_text="Saatlik ücret"
+            width=150,
+            placeholder_text="Ücret (TL)",
+            fg_color="#0B1220",
+            border_color="#334155",
+            text_color="#F8FAFC"
         )
-        self.saatlik_giris.grid(row=1, column=3, padx=10, pady=10)
+        self.saatlik_giris.grid(
+            row=1, column=3, padx=10, pady=12
+        )
 
         ctk.CTkButton(
             tarife_frame,
-            text="Tarifeyi Güncelle",
+            text="TARİFEYİ GÜNCELLE",
+            width=170,
+            height=38,
+            fg_color="#16A34A",
+            hover_color="#15803D",
             command=self.tarife_guncelle
-        ).grid(row=1, column=4, padx=15, pady=10)
+        ).grid(row=1, column=4, padx=15, pady=12)
 
-    # Geçmiş kayıtları yükleme
     def gecmis_yukle(self):
 
         try:
@@ -144,7 +228,6 @@ class GecmisEkrani(ctk.CTkFrame):
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-    # Seçilen araç türünün tarifesini getirme
     def tarife_sec(self, secilen_tur):
 
         try:
@@ -153,20 +236,17 @@ class GecmisEkrani(ctk.CTkFrame):
             if tarife:
                 self.ilk_saat_giris.delete(0, "end")
                 self.ilk_saat_giris.insert(
-                    0,
-                    str(tarife["ilk_saat_ucreti"])
+                    0, str(tarife["ilk_saat_ucreti"])
                 )
 
                 self.saatlik_giris.delete(0, "end")
                 self.saatlik_giris.insert(
-                    0,
-                    str(tarife["saatlik_ucret"])
+                    0, str(tarife["saatlik_ucret"])
                 )
 
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-    # Tarifeyi güncelleme
     def tarife_guncelle(self):
 
         try:
@@ -203,6 +283,4 @@ class GecmisEkrani(ctk.CTkFrame):
             messagebox.showerror("Hata", str(hata))
 
     def tarifeleri_yukle(self):
-
         self.tarife_sec(self.tur_secim.get())
-

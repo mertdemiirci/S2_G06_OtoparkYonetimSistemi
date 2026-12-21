@@ -6,46 +6,75 @@ from tkinter import messagebox
 class ParkYerleriEkrani(ctk.CTkFrame):
 
     def __init__(self, parent, veritabani):
-        super().__init__(parent)
+        super().__init__(parent, fg_color="#0B1220")
 
         self.veritabani = veritabani
         self.park_kutulari = []
 
+        self.ekrani_olustur()
+
+    def ekrani_olustur(self):
+
         self.baslik = ctk.CTkLabel(
             self,
             text="PARK YERLERİ",
-            font=("Arial", 24, "bold")
+            font=("Arial", 25, "bold"),
+            text_color="#F8FAFC"
         )
-        self.baslik.pack(pady=15)
+        self.baslik.pack(pady=(25, 10))
 
         self.sayac = ctk.CTkLabel(
             self,
             text="Doluluk: 0/0",
-            font=("Arial", 18, "bold")
+            font=("Arial", 18, "bold"),
+            text_color="#60A5FA"
         )
         self.sayac.pack(pady=10)
 
-        self.aciklama = ctk.CTkLabel(
+        aciklama_frame = ctk.CTkFrame(
             self,
-            text="Yeşil: Boş       Kırmızı: Dolu",
-            font=("Arial", 14)
+            fg_color="transparent"
         )
-        self.aciklama.pack(pady=5)
+        aciklama_frame.pack(pady=10)
 
-        self.kutular_frame = ctk.CTkFrame(self)
+        ctk.CTkLabel(
+            aciklama_frame,
+            text="● BOŞ",
+            font=("Arial", 14, "bold"),
+            text_color="#22C55E"
+        ).pack(side="left", padx=15)
+
+        ctk.CTkLabel(
+            aciklama_frame,
+            text="● DOLU",
+            font=("Arial", 14, "bold"),
+            text_color="#EF4444"
+        ).pack(side="left", padx=15)
+
+        self.kutular_frame = ctk.CTkFrame(
+            self,
+            fg_color="#151F30",
+            corner_radius=15
+        )
         self.kutular_frame.pack(
             fill="both",
             expand=True,
             padx=25,
-            pady=20
+            pady=15
         )
 
         self.yenile_buton = ctk.CTkButton(
             self,
-            text="Yenile",
+            text="↻  YERLERİ YENİLE",
+            width=200,
+            height=40,
+            corner_radius=10,
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
+            font=("Arial", 13, "bold"),
             command=self.park_yerlerini_yukle
         )
-        self.yenile_buton.pack(pady=10)
+        self.yenile_buton.pack(pady=(5, 20))
 
         self.park_yerlerini_yukle()
 
@@ -54,6 +83,8 @@ class ParkYerleriEkrani(ctk.CTkFrame):
         try:
             for widget in self.kutular_frame.winfo_children():
                 widget.destroy()
+
+            self.park_kutulari.clear()
 
             yerler = self.veritabani.yerleri_listele()
 
@@ -65,40 +96,49 @@ class ParkYerleriEkrani(ctk.CTkFrame):
                 durum = yer["durum"]
 
                 if durum == "bos":
-                    renk = "#27AE60"
+                    renk = "#166534"
                     yazi = "BOŞ"
                 else:
-                    renk = "#C0392B"
+                    renk = "#991B1B"
                     yazi = "DOLU"
                     dolu += 1
 
                 kutu = ctk.CTkFrame(
                     self.kutular_frame,
                     fg_color=renk,
-                    corner_radius=10
+                    corner_radius=12,
+                    border_width=1,
+                    border_color="#334155"
                 )
 
                 kutu.grid(
                     row=i // 5,
                     column=i % 5,
-                    padx=15,
-                    pady=15,
+                    padx=12,
+                    pady=12,
                     sticky="nsew"
                 )
 
                 ctk.CTkLabel(
                     kutu,
+                    text="P",
+                    font=("Arial", 13, "bold"),
+                    text_color="#FFFFFF"
+                ).pack(pady=(10, 0))
+
+                ctk.CTkLabel(
+                    kutu,
                     text=yer["yer_kodu"],
-                    font=("Arial", 18, "bold"),
-                    text_color="white"
-                ).pack(pady=(15, 5))
+                    font=("Arial", 19, "bold"),
+                    text_color="#FFFFFF"
+                ).pack(pady=(3, 5))
 
                 ctk.CTkLabel(
                     kutu,
                     text=yazi,
-                    font=("Arial", 14, "bold"),
-                    text_color="white"
-                ).pack(pady=(5, 15))
+                    font=("Arial", 13, "bold"),
+                    text_color="#FFFFFF"
+                ).pack(pady=(0, 10))
 
                 self.park_kutulari.append(kutu)
 
@@ -114,4 +154,3 @@ class ParkYerleriEkrani(ctk.CTkFrame):
 
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
-

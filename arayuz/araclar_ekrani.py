@@ -6,7 +6,7 @@ from tkinter import ttk, messagebox
 class AraclarEkrani(ctk.CTkFrame):
 
     def __init__(self, parent, veritabani):
-        super().__init__(parent)
+        super().__init__(parent, fg_color="#0B1220")
 
         self.veritabani = veritabani
         self.secili_arac_id = None
@@ -19,69 +19,169 @@ class AraclarEkrani(ctk.CTkFrame):
         baslik = ctk.CTkLabel(
             self,
             text="ARAÇ YÖNETİMİ",
-            font=("Arial", 24, "bold")
+            font=("Arial", 25, "bold"),
+            text_color="#F8FAFC"
         )
-        baslik.pack(pady=15)
+        baslik.pack(pady=(20, 10))
 
-        # Araç bilgileri formu
-        form = ctk.CTkFrame(self)
-        form.pack(fill="x", padx=20, pady=10)
+        form = ctk.CTkFrame(
+            self,
+            fg_color="#151F30",
+            corner_radius=15
+        )
+        form.pack(fill="x", padx=25, pady=10)
 
-        ctk.CTkLabel(form, text="Plaka").grid(row=0, column=0, padx=10, pady=10)
-        self.plaka_giris = ctk.CTkEntry(form, placeholder_text="35ABC123")
-        self.plaka_giris.grid(row=0, column=1, padx=10, pady=10)
+        etiket_ayari = {
+            "font": ("Arial", 13, "bold"),
+            "text_color": "#CBD5E1"
+        }
 
-        ctk.CTkLabel(form, text="Araç Türü").grid(row=0, column=2, padx=10, pady=10)
+        ctk.CTkLabel(
+            form, text="Plaka", **etiket_ayari
+        ).grid(row=0, column=0, padx=10, pady=15)
+
+        self.plaka_giris = ctk.CTkEntry(
+            form,
+            width=180,
+            placeholder_text="35ABC123",
+            fg_color="#0B1220",
+            border_color="#334155",
+            text_color="#F8FAFC"
+        )
+        self.plaka_giris.grid(row=0, column=1, padx=10, pady=15)
+
+        ctk.CTkLabel(
+            form, text="Araç Türü", **etiket_ayari
+        ).grid(row=0, column=2, padx=10, pady=15)
+
         self.tur_secim = ctk.CTkOptionMenu(
             form,
-            values=["otomobil", "motosiklet", "kamyonet"]
+            width=180,
+            values=["otomobil", "motosiklet", "kamyonet"],
+            fg_color="#2563EB",
+            button_color="#1D4ED8",
+            button_hover_color="#1E40AF"
         )
-        self.tur_secim.grid(row=0, column=3, padx=10, pady=10)
+        self.tur_secim.grid(row=0, column=3, padx=10, pady=15)
 
-        ctk.CTkLabel(form, text="Sahip Adı").grid(row=1, column=0, padx=10, pady=10)
-        self.sahip_giris = ctk.CTkEntry(form, placeholder_text="Ad Soyad")
-        self.sahip_giris.grid(row=1, column=1, padx=10, pady=10)
+        ctk.CTkLabel(
+            form, text="Sahip Adı", **etiket_ayari
+        ).grid(row=1, column=0, padx=10, pady=15)
 
-        ctk.CTkLabel(form, text="Telefon").grid(row=1, column=2, padx=10, pady=10)
-        self.telefon_giris = ctk.CTkEntry(form, placeholder_text="05XXXXXXXXX")
-        self.telefon_giris.grid(row=1, column=3, padx=10, pady=10)
+        self.sahip_giris = ctk.CTkEntry(
+            form,
+            width=180,
+            placeholder_text="Ad Soyad",
+            fg_color="#0B1220",
+            border_color="#334155",
+            text_color="#F8FAFC"
+        )
+        self.sahip_giris.grid(row=1, column=1, padx=10, pady=15)
 
-        # Butonlar
-        butonlar = ctk.CTkFrame(self)
+        ctk.CTkLabel(
+            form, text="Telefon", **etiket_ayari
+        ).grid(row=1, column=2, padx=10, pady=15)
+
+        self.telefon_giris = ctk.CTkEntry(
+            form,
+            width=180,
+            placeholder_text="05XXXXXXXXX",
+            fg_color="#0B1220",
+            border_color="#334155",
+            text_color="#F8FAFC"
+        )
+        self.telefon_giris.grid(row=1, column=3, padx=10, pady=15)
+
+        butonlar = ctk.CTkFrame(
+            self,
+            fg_color="transparent"
+        )
         butonlar.pack(pady=10)
 
         ctk.CTkButton(
             butonlar,
-            text="Araç Ekle",
+            text="ARAÇ EKLE",
+            width=130,
+            height=40,
+            corner_radius=9,
+            fg_color="#16A34A",
+            hover_color="#15803D",
             command=self.arac_ekle
-        ).pack(side="left", padx=8)
+        ).pack(side="left", padx=7)
 
         ctk.CTkButton(
             butonlar,
-            text="Güncelle",
+            text="GÜNCELLE",
+            width=130,
+            height=40,
+            corner_radius=9,
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
             command=self.arac_guncelle
-        ).pack(side="left", padx=8)
+        ).pack(side="left", padx=7)
 
         ctk.CTkButton(
             butonlar,
-            text="Sil",
-            fg_color="#C0392B",
-            hover_color="#922B21",
+            text="SİL",
+            width=130,
+            height=40,
+            corner_radius=9,
+            fg_color="#DC2626",
+            hover_color="#B91C1C",
             command=self.arac_sil
-        ).pack(side="left", padx=8)
+        ).pack(side="left", padx=7)
 
         ctk.CTkButton(
             butonlar,
-            text="Temizle",
-            fg_color="gray",
+            text="TEMİZLE",
+            width=130,
+            height=40,
+            corner_radius=9,
+            fg_color="#475569",
+            hover_color="#334155",
             command=self.form_temizle
-        ).pack(side="left", padx=8)
+        ).pack(side="left", padx=7)
 
-        # Araç listesi
-        tablo_frame = ctk.CTkFrame(self)
-        tablo_frame.pack(fill="both", expand=True, padx=20, pady=15)
+        tablo_frame = ctk.CTkFrame(
+            self,
+            fg_color="#151F30",
+            corner_radius=12
+        )
+        tablo_frame.pack(
+            fill="both",
+            expand=True,
+            padx=25,
+            pady=15
+        )
 
         sutunlar = ("id", "plaka", "tur", "sahip", "telefon")
+
+        stil = ttk.Style()
+        stil.theme_use("clam")
+
+        stil.configure(
+            "Treeview",
+            background="#111B2C",
+            foreground="#F8FAFC",
+            fieldbackground="#111B2C",
+            rowheight=35,
+            font=("Arial", 11),
+            borderwidth=0
+        )
+
+        stil.configure(
+            "Treeview.Heading",
+            background="#1E293B",
+            foreground="#60A5FA",
+            font=("Arial", 11, "bold"),
+            relief="flat"
+        )
+
+        stil.map(
+            "Treeview",
+            background=[("selected", "#2563EB")],
+            foreground=[("selected", "#FFFFFF")]
+        )
 
         self.tablo = ttk.Treeview(
             tablo_frame,
@@ -89,23 +189,35 @@ class AraclarEkrani(ctk.CTkFrame):
             show="headings"
         )
 
-        self.tablo.heading("id", text="ID")
-        self.tablo.heading("plaka", text="Plaka")
-        self.tablo.heading("tur", text="Araç Türü")
-        self.tablo.heading("sahip", text="Sahip Adı")
-        self.tablo.heading("telefon", text="Telefon")
+        basliklar = {
+            "id": "ID",
+            "plaka": "PLAKA",
+            "tur": "ARAÇ TÜRÜ",
+            "sahip": "SAHİP ADI",
+            "telefon": "TELEFON"
+        }
 
-        self.tablo.column("id", width=50, anchor="center")
-        self.tablo.column("plaka", width=120, anchor="center")
-        self.tablo.column("tur", width=120, anchor="center")
-        self.tablo.column("sahip", width=180, anchor="center")
-        self.tablo.column("telefon", width=140, anchor="center")
+        for sutun, yazi in basliklar.items():
+            self.tablo.heading(sutun, text=yazi)
 
-        self.tablo.pack(fill="both", expand=True, padx=10, pady=10)
+        self.tablo.column("id", width=60, anchor="center")
+        self.tablo.column("plaka", width=140, anchor="center")
+        self.tablo.column("tur", width=140, anchor="center")
+        self.tablo.column("sahip", width=200, anchor="center")
+        self.tablo.column("telefon", width=160, anchor="center")
 
-        self.tablo.bind("<<TreeviewSelect>>", self.arac_sec)
+        self.tablo.pack(
+            fill="both",
+            expand=True,
+            padx=12,
+            pady=12
+        )
 
-    # Araçları veritabanından listeleme
+        self.tablo.bind(
+            "<<TreeviewSelect>>",
+            self.arac_sec
+        )
+
     def araclari_yukle(self):
 
         try:
@@ -130,7 +242,6 @@ class AraclarEkrani(ctk.CTkFrame):
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-    # Araç ekleme
     def arac_ekle(self):
 
         try:
@@ -157,7 +268,6 @@ class AraclarEkrani(ctk.CTkFrame):
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-    # Tablodan araç seçme
     def arac_sec(self, event):
 
         secim = self.tablo.selection()
@@ -180,7 +290,6 @@ class AraclarEkrani(ctk.CTkFrame):
         self.telefon_giris.delete(0, "end")
         self.telefon_giris.insert(0, bilgiler[4] or "")
 
-    # Araç güncelleme
     def arac_guncelle(self):
 
         try:
@@ -218,7 +327,6 @@ class AraclarEkrani(ctk.CTkFrame):
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-    # Araç silme
     def arac_sil(self):
 
         try:
@@ -244,7 +352,6 @@ class AraclarEkrani(ctk.CTkFrame):
         except Exception as hata:
             messagebox.showerror("Hata", str(hata))
 
-
     def form_temizle(self):
 
         self.plaka_giris.delete(0, "end")
@@ -256,4 +363,3 @@ class AraclarEkrani(ctk.CTkFrame):
 
         for secim in self.tablo.selection():
             self.tablo.selection_remove(secim)
-
