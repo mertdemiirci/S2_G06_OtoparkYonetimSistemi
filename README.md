@@ -10,7 +10,7 @@ Otoparka araç giriş-çıkış işlemlerini kaydeden, boş park yerlerini takip
 |---|---|---|
 | Üye 1 | Mert Demirci | mertdemiirci|
 | Üye 2 | Elifnaz Ellezer | elifnazellzr |
-| Üye 3 | | |
+| Üye 3 | Can Ege Bayram  | cegebayram |
 
 Depo: https://github.com/mertdemiirci/S2_G06_OtoparkYonetimSistemi
 
